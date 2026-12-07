@@ -1,0 +1,11 @@
+# Deploiement par analyseGit : facade.html et panoramax.html, pages autonomes servies telles quelles
+# (aucun serveur, aucune base, aucun parametre ; voir README.md, « Deploiement »).
+version: 1
+base: ubuntu-24.04
+components:
+  node: "22"          # package.json : @types/node ^22.10.0 (ni engines ni .nvmrc)
+app:
+  build:
+    - npm ci                # package-lock.json
+    - npm run construire    # package.json : node construire.mjs, reecrit facade.html
+  static: .                 # facade.html et panoramax.html a la racine, liees en relatif

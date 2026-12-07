@@ -66,6 +66,13 @@ npx tsc --noEmit                 # types stricts
 node construire.mjs --artifact <fichier>   # variante sans squelette, pour claude.ai
 ```
 
+## Déploiement
+
+Manifeste : [`.analysegit/deploy.yml`](.analysegit/deploy.yml), lu par analyseGit au commit déployé (aucun script de déploiement
+dans le dépôt). Node 22, `npm ci` puis `npm run construire`, et la racine servie en site statique : `facade.html` et
+`panoramax.html` y sont côte à côte et se lient en relatif. La cible n'a **aucune variable ni aucun secret** à fournir :
+`VOLETS_SEUIL` n'est lu que par le banc (`banc/volets/detecteur.ts`), jamais par la page.
+
 ## Lien avec Plan
 
 - **Ce dépôt → Plan** : le repérage des ouvertures de Plan (`src/facade/detection/baies/`) est un port de `src/baies.ts` et
