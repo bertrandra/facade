@@ -7,5 +7,5 @@ components:
 app:
   build:
     - npm ci                # package-lock.json
-    - npm run construire    # package.json : node construire.mjs, reecrit facade.html
-  static: .                 # facade.html et panoramax.html a la racine, liees en relatif
+    - npm run publier       # package.json : node construire.mjs --dist dist
+  static: dist              # facade.html et panoramax.html seules, liees en relatif (dist/ hors git)

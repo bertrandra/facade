@@ -3,8 +3,10 @@
 //
 //   node construire.mjs              ecrit facade.html
 //   node construire.mjs --verifier   joue src/verifier.ts (photos synthetiques)
+//   node construire.mjs --dist <dossier>   ecrit facade.html et panoramax.html dans <dossier> (le site
+//                                    deploye, hors git), sans toucher a facade.html de la racine
 import { build } from 'esbuild';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -43,8 +45,15 @@ const commit = (() => {
 const page = modele.replace('/*SCRIPT*/', () => js).replaceAll('{{COMMIT}}', commit);
 // Seule, la page porte elle-meme les marges des encoches du telephone.
 const html = page.replace('/*DOC*/', ':root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }');
-writeFileSync(resolve(racine, 'facade.html'), html);
-console.log('facade.html : ' + Math.round(html.length / 1024) + ' Ko (commit ' + commit + ')');
+// --dist <dossier> : le site a servir, seul dans son dossier (les deux pages se lient en relatif).
+const d = process.argv.indexOf('--dist');
+const dist = d > 0 && process.argv[d + 1] ? resolve(process.argv[d + 1]) : null;
+if (dist) {
+  mkdirSync(dist, { recursive: true });
+  copyFileSync(resolve(racine, 'panoramax.html'), resolve(dist, 'panoramax.html'));
+}
+writeFileSync(resolve(dist ?? racine, 'facade.html'), html);
+console.log((dist ? dist + '/' : '') + 'facade.html : ' + Math.round(html.length / 1024) + ' Ko (commit ' + commit + ')');
 
 // --artifact <fichier> : la meme page, sans son squelette, pour une publication sur claude.ai
 // (l'hote fournit doctype, head et marges des encoches).

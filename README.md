@@ -62,6 +62,7 @@ Limite : un seul plan est redressé exactement ; ce qui avance ou recule reste d
 npm install                      # esbuild, typescript
 node construire.mjs              # reconstruit facade.html
 node construire.mjs --verifier   # banc synthétique (une minute environ) : 13 contrôles « ok »
+node construire.mjs --dist dist  # le site déployé (facade.html et panoramax.html) dans dist/, hors git
 npx tsc --noEmit                 # types stricts
 node construire.mjs --artifact <fichier>   # variante sans squelette, pour claude.ai
 ```
@@ -69,8 +70,9 @@ node construire.mjs --artifact <fichier>   # variante sans squelette, pour claud
 ## Déploiement
 
 Manifeste : [`.analysegit/deploy.yml`](.analysegit/deploy.yml), lu par analyseGit au commit déployé (aucun script de déploiement
-dans le dépôt). Node 22, `npm ci` puis `npm run construire`, et la racine servie en site statique : `facade.html` et
-`panoramax.html` y sont côte à côte et se lient en relatif. La cible n'a **aucune variable ni aucun secret** à fournir :
+dans le dépôt). Node 22, `npm ci` puis `npm run publier` (`node construire.mjs --dist dist`), et `dist/` servi en site
+statique : `facade.html` et `panoramax.html` seules, côte à côte (elles se lient en relatif). `dist/` est hors git : le
+build ne modifie aucun fichier suivi, et ni `.git/` ni les sources ne sont publiés. La cible n'a **aucune variable ni aucun secret** à fournir :
 `VOLETS_SEUIL` n'est lu que par le banc (`banc/volets/detecteur.ts`), jamais par la page.
 
 ## Lien avec Plan

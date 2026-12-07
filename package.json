@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "construire": "node construire.mjs",
+    "publier": "node construire.mjs --dist dist",
     "verifier": "node construire.mjs --verifier",
     "typecheck": "tsc --noEmit"
   },
